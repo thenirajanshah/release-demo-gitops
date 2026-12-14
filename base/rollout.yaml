@@ -29,13 +29,13 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: ghcr.io/thenirajanshah/release-demo-app:latest
+          image: ghcr.io/thenirajanshah/release-demo-app:e5a5b11280f8691b4ce93deab90558a06c500a8b
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
           env:
             - name: APP_VERSION
-              value: "initial"
+              value: "e5a5b11"
           readinessProbe:
             httpGet:
               path: /health

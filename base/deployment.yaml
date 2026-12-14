@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: ghcr.io/thenirajanshah/release-demo-app:c41f9353989ccbb24ac8e27de9573d89ae0788d5
+          image: ghcr.io/thenirajanshah/release-demo-app:b53ce7e1b0fac366dfdd6d3b7dc955a239d9bb7c
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000

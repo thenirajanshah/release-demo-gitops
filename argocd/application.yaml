@@ -3,6 +3,10 @@ kind: Application
 metadata:
   name: order-service
   namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-deploy-started.slack: ""
+    notifications.argoproj.io/subscribe.on-deploy-succeeded.slack: ""
+    notifications.argoproj.io/subscribe.on-health-degraded.slack: ""
 spec:
   project: default
   source:

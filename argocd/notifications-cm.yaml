@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-notifications-cm
+  namespace: argocd
+data:
+  service.webhook.slack: |
+    url: $slack-webhook-url
+    headers:
+      - name: Content-Type
+        value: application/json
+  template.deploy-succeeded: |
+    webhook:
+      slack:
+        method: POST
+        body: |
+          {"text": ":white_check_mark: Deployment successful: {{.app.metadata.name}} is Synced and Healthy ({{.app.status.sync.revision}})"}
+  template.deploy-failed: |
+    webhook:
+      slack:
+        method: POST
+        body: |
+          {"text": ":x: Deployment failed or aborted: {{.app.metadata.name}} is {{.app.status.health.status}}. The canary was rolled back."}
+  template.deploy-started: |
+    webhook:
+      slack:
+        method: POST
+        body: |
+          {"text": ":rocket: Deployment started: {{.app.metadata.name}} is syncing"}
+  trigger.on-deploy-started: |
+    - when: app.status.operationState.phase in ['Running']
+      send: [deploy-started]
+  trigger.on-deploy-succeeded: |
+    - when: app.status.operationState.phase in ['Succeeded'] and app.status.health.status == 'Healthy'
+      send: [deploy-succeeded]
+  trigger.on-health-degraded: |
+    - when: app.status.health.status == 'Degraded'
+      send: [deploy-failed]

@@ -45,13 +45,13 @@ spec:
     spec:
       containers:
         - name: order-service
-          image: ghcr.io/thenirajanshah/release-demo-app:43b3550b9f1a4d9ddde666291c697a1890ea4ac5
+          image: ghcr.io/thenirajanshah/release-demo-app:0dbfc387dec6f5549180e00f533cf5f3c2efc9e8
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
           env:
             - name: APP_VERSION
-              value: "43b3550"
+              value: "0dbfc38"
             - name: ERROR_RATE
               value: "0"
           readinessProbe:

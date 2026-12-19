@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-service-dev
+  namespace: argocd
+  annotations:
+    notifications.argoproj.io/subscribe.on-deploy-succeeded.slack: ""
+    notifications.argoproj.io/subscribe.on-health-degraded.slack: ""
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/thenirajanshah/release-demo-gitops.git
+    targetRevision: main
+    path: overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

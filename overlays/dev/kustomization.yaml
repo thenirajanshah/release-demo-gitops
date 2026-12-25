@@ -5,7 +5,7 @@ resources:
   - ../../base
 images:
   - name: ghcr.io/thenirajanshah/release-demo-app
-    newTag: 421ccd13dfedc97c3c548299f70ac831e83e4424
+    newTag: 969e0eede89b1698d0a4e091b2e11476aaa89de5
 patches:
   - target:
       kind: Rollout
@@ -16,7 +16,7 @@ patches:
         value: 1
       - op: replace
         path: /spec/template/spec/containers/0/env/0/value
-        value: "421ccd1"
+        value: "969e0ee"
   - target:
       kind: Ingress
       name: order-service
